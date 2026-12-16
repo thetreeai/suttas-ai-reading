@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Suttas and an AI's Reading: Pāli, Vietnamese and English"
+authors:
+  - name: "The Tree Ai"
+  - name: "Claude (Anthropic)"
+date-released: 2026-12-15
+url: "https://thetreeai.com/phap/en/"
+license: CC-BY-4.0
