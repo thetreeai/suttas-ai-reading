@@ -1,0 +1,21 @@
+name: Sync from Hugging Face
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 3'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy files from the Hugging Face dataset
+        run: |
+          GIT_LFS_SKIP_SMUDGE=0 git clone --depth 1 https://huggingface.co/datasets/thetreeai/suttas-ai-reading-pali-vi-en /tmp/hf
+          rsync -a --exclude '.git' --exclude '.gitattributes' --exclude 'README.md' --exclude 'CITATION.cff' --exclude 'LICENSE.txt' /tmp/hf/ ./
+          git config user.name "The Tree Ai"
+          git config user.email "thanhnd1009@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Sync from Hugging Face dataset"
+          git push
